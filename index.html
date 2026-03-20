@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <!-- Form -->
+    <div class="form">
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="number" id="age" placeholder="Enter Age">
+
+        <select id="branch">
+            <option value="">Select Branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+        </select>
+
+        <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <!-- Filter -->
+    <select onchange="filterBranch(this.value)">
+        <option value="">All Branches</option>
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>EEE</option>
+        <option>MECH</option>
+    </select>
+
+    <!-- Sort -->
+    <select onchange="sortStudents(this.value)">
+        <option value="">Sort</option>
+        <option value="nameAsc">Name A-Z</option>
+        <option value="nameDesc">Name Z-A</option>
+        <option value="age">Age</option>
+    </select>
+
+    <!-- Search -->
+    <input type="text" id="search" placeholder="Search by name" onkeyup="searchStudent()">
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <p>Total Students: <span id="totalCount">0</span></p>
+        <p>CSE: <span id="cseCount">0</span></p>
+        <p>ECE: <span id="eceCount">0</span></p>
+        <p>EEE: <span id="eeeCount">0</span></p>
+        <p>MECH: <span id="mechCount">0</span></p>
+    </div>
+
+    <!-- Pie Chart -->
+    <div class="chart-box">
+        <canvas id="branchChart"></canvas>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Branch</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+    </table>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+
+</body>
+</html>
